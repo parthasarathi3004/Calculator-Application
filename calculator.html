@@ -1,0 +1,81 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Simple Calculator</title> 
+    <style>         body {      
+           font-family: Arial, sans-serif;    
+           padding: 50px;            
+           background-color: #f0f0f0;             
+           text-align: center; 
+        } 
+        .calculator {             
+            width: 220px;            
+            padding: 20px;             
+            background:yellow;             
+            border-radius: 10px;           
+           display: inline-block;             
+           box-shadow: 0 0 10px rgba(0,0,0,0.2); 
+        } 
+        input[type="text"] {             
+            width: 100%;             
+            height: 40px;             
+            font-size: 18px;             
+            margin-bottom: 10px;             
+            text-align: right;             
+            padding-right: 10px; 
+        } 
+        input[type="button"] {             
+        width: 45px;             
+        height: 45px;             
+        font-size: 18px;             
+        margin: 5px;             
+        cursor: pointer; 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <h2>Simple Calculator</h2> 
+    <div class="calculator"> 
+        <input type="text" id="display" disabled > 
+        <br> 
+        <input type="button" value="1" onclick="appendNumber('1')"> 
+        <input type="button" value="2" onclick="appendNumber('2')"> 
+        <input type="button" value="3" onclick="appendNumber('3')"> <br> 
+ 
+        <input type="button" value="4" onclick="appendNumber('4')"> 
+        <input type="button" value="5" onclick="appendNumber('5')"> 
+        <input type="button" value="6" onclick="appendNumber('6')"> <br>         
+        <input type="button" value="7" onclick="appendNumber('7')"> 
+        <input type="button" value="8" onclick="appendNumber('8')"> 
+        <input type="button" value="9" onclick="appendNumber('9')"> <br> 
+ 
+         <input type="button" value="+" onclick="appendNumber('+')">
+         <input type="button" value="0" onclick="appendNumber('0')">
+         <input type="button" value="-" onclick="appendNumber('-')">  <br>
+        <input type="button" value="*" onclick="appendNumber('*')">
+        <input type="button" value="=" onclick="calculate()"> 
+        <input type="button" value="/" onclick="appendNumber('/')"> <br>
+         <input type="button" value="C" onclick="clearDisplay()" style="background-color: aqua;">
+    </div> 
+ 
+    <script>         
+    function appendNumber(num) {             
+        document.getElementById('display').value += num; 
+        } 
+ 
+        function clearDisplay() {             
+            document.getElementById('display').value = ''; 
+        } 
+ 
+        function calculate() { 
+            try { 
+                document.getElementById('display').value = eval(document.getElementById('display').value); 
+            } catch { 
+                document.getElementById('display').value = 'Error'; 
+            } 
+        } 
+    </script> 
+ 
+</body> 
+</html> 
